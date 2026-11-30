@@ -72,5 +72,12 @@ const ext = { rel: 'noopener noreferrer' }
         </>
       ))}
     </dl>
+
+    {p.certifications.length > 0 && (
+      <>
+        <h2>Certifications</h2>
+        <ul>{p.certifications.map((c) => <li><a href={c.url} {...ext}>{c.name}</a></li>)}</ul>
+      </>
+    )}
   </article>
 </Shell>

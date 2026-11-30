@@ -999,6 +999,24 @@ check(
   unsourced.join(', '),
 )
 
+// A certification is either held or being worked towards. Held ones live in
+// the profile and outlast `now`, which expires; listing one under learning as
+// well had llms.txt telling a screening model it was still in progress.
+const certResume = await readOr('dist/resume.html', 'utf8')
+const certWhoami = T.run('whoami', data0).flatMap((n) => (n.t === 'kv' ? n.pairs : []))
+const certMissing = data0.profile.certifications.filter(
+  (c) =>
+    !llmsTxt.includes(`- [${c.name}](${c.url})`) ||
+    !certResume.includes(`href="${c.url}"`) ||
+    !certWhoami.some(([k, v]) => k === 'certified' && v.text === c.name && v.href === c.url) ||
+    data0.now.learning.some((l) => l.includes(c.name)),
+)
+check(
+  'every certification held is linked to its credential in whoami, the résumé and llms.txt, and is not under learning',
+  data0.profile.certifications.length > 0 && certMissing.length === 0,
+  certMissing.map((c) => c.name).join(', ') || 'none listed',
+)
+
 /* ---- sitemap.xml ---- */
 
 const sitemapXml = await readOr('dist/sitemap.xml', 'utf8')

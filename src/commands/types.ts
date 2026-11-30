@@ -15,6 +15,9 @@ export interface Profile {
   email: string
   github: string
   linkedin: string
+  /** Earned only. One being worked towards belongs in `now`, under learning. */
+  /** `url` is the issuer's verification page, so the claim can be checked. */
+  certifications: { name: string; url: string }[]
 }
 
 export interface Project {
