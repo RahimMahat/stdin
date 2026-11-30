@@ -1,4 +1,4 @@
-import { blank, cmds, kv, prose, type Out } from '../render/ast'
+import { blank, cmds, kv, prose, type KvValue, type Out } from '../render/ast'
 import type { Command, Ctx } from './types'
 
 export const whoami: Command = {
@@ -15,6 +15,7 @@ export const whoami: Command = {
         ['location', `${p.location} · ${p.availability}`],
         ['timezone', p.timezone],
         ['stack', p.stack.join(', ')],
+        ...p.certifications.map((c): [string, KvValue] => ['certified', { text: c.name, href: c.url }]),
       ]),
       blank(),
       prose(p.bio),

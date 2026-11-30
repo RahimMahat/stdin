@@ -13,4 +13,10 @@ export const profile: Omit<Profile, 'years'> = {
   email: 'rahimmahat07@gmail.com',
   github: 'https://github.com/RahimMahat',
   linkedin: 'https://www.linkedin.com/in/rahim-mahat/',
+  certifications: [
+    {
+      name: 'Claude Certified Developer – Foundations',
+      url: 'https://www.credly.com/badges/264779c1-67f9-4a90-b412-09b63b59360e',
+    },
+  ],
 }

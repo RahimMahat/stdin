@@ -111,6 +111,10 @@ ${roles
   )
   .join('\n')}
 
+## Certifications
+
+${profile.certifications.map((c) => `- [${c.name}](${c.url})`).join('\n')}
+
 ## Currently
 
 ${now.building.map((b) => `- Building: ${b}`).join('\n')}

@@ -9,7 +9,6 @@ reading:
   - "Designing Data-Intensive Applications — the stream processing chapters, again"
   - "the Iceberg and DuckDB docs, mostly to argue with myself about table formats"
 learning:
-  - "Claude Certified Developer – Foundations, earned"
   - "Claude Certified Architect – Foundations, in progress"
   - "AWS Certified Solutions Architect – Associate, in progress"
 ---
