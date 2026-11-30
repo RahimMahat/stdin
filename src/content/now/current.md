@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-15
+updated: 2026-11-30
 building:
   - "lossproof — one CDC stream into two Iceberg lakes, faulted on purpose, then every row reconciled against the source"
   - "leakproof — the same fraud model built carelessly and point-in-time correct, both scored on features a live stream produced"
@@ -9,6 +9,8 @@ reading:
   - "Designing Data-Intensive Applications — the stream processing chapters, again"
   - "the Iceberg and DuckDB docs, mostly to argue with myself about table formats"
 learning:
+  - "Claude Certified Developer – Foundations, from Anthropic — earned"
+  - "Claude Certified Architect – Foundations, in progress"
   - "AWS Certified Solutions Architect – Associate, in progress"
 ---
 
