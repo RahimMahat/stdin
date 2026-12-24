@@ -419,6 +419,45 @@ submit(form)
 await settle()
 check('bare theme toggles back', doc.documentElement.getAttribute('data-theme') === 'dark')
 
+// The wipe is decoration over the switch, so what matters is that the theme
+// lands whether or not it plays. The stub runs its callback late, as a browser
+// does: a shell that read the theme back too early would report the old one.
+let wipes = 0
+doc.startViewTransition = (change) => {
+  wipes++
+  window.setTimeout(change, 5)
+  return { ready: Promise.reject(new Error('skipped')) }
+}
+const themeAfter = async (cmd) => {
+  wipes = 0
+  type(input, cmd)
+  submit(form)
+  // Longer than `settle`: with motion allowed the output streams in.
+  await new Promise((r) => window.setTimeout(r, 300))
+  return `${doc.documentElement.getAttribute('data-theme')} ${wipes}`
+}
+reducedMotion = false
+const wiped = await themeAfter('theme')
+check(
+  'a theme switch wipes the screen, lands, and names the theme it landed on',
+  wiped === 'light 1' && doc.querySelector('#stream .block:last-child .o-ok')?.textContent === 'theme → light',
+  wiped,
+)
+// jsdom has no scrollIntoView, so this one is a recorder. A smooth scroll under
+// the wipe leaves the two halves of the screen at different offsets.
+const scrolls = []
+window.HTMLElement.prototype.scrollIntoView = function (o) { scrolls.push(o.behavior) }
+await themeAfter('theme dark')
+await themeAfter('theme light')
+check('the page does not scroll under the wipe', scrolls.join() === 'instant,instant', scrolls.join())
+delete window.HTMLElement.prototype.scrollIntoView
+const unchanged = await themeAfter('theme light')
+check('switching to the theme already showing does not wipe', unchanged === 'light 0', unchanged)
+reducedMotion = true
+const unmoved = await themeAfter('theme dark')
+check('refused motion switches the theme without the wipe', unmoved === 'dark 0', unmoved)
+delete doc.startViewTransition
+
 /* --- chips run instead of navigating --- */
 const before = doc.querySelectorAll('#stream .block').length
 const chip = doc.querySelector('.out a[data-cmd]')

@@ -617,6 +617,23 @@ a.cell:hover { text-decoration: underline; }
   .crumb-arg { display: none; }
 }
 
+/* ---- theme wipe ----
+ *
+ * `theme` repaints the screen from the top. Both snapshots are clipped rather
+ * than faded, and the old one is clipped 3px ahead of the new, so what shows
+ * between them is this background: the beam. Started from terminal/theme-dom.ts,
+ * which is also where reduced motion is refused.
+ */
+::view-transition { background: var(--accent); }
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: wipe-in 480ms cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+::view-transition-old(root) { animation-name: wipe-out; }
+@keyframes wipe-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes wipe-out { from { clip-path: inset(3px 0 0 0); } to { clip-path: inset(calc(100% + 3px) 0 0 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   .caret { animation: none; }
   .sitemark .blk { animation: none; }
