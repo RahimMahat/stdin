@@ -14,6 +14,7 @@ import { ls } from './ls'
 import { now } from './now'
 import { skills } from './skills'
 import { sql } from './sql'
+import { sudo } from './sudo'
 import { theme } from './theme'
 import type { Command, Ctx, SiteData } from './types'
 import { whoami } from './whoami'
@@ -26,7 +27,7 @@ export { canonical, runnable } from './naming'
  * routes, the help table, and (in phase 2) autocomplete all read from this list,
  * so there is no second place to keep in sync.
  */
-const base: Command[] = [whoami, ls, cat, grep, sql, skills, git, now, contact, theme, clear, cmatrix]
+const base: Command[] = [whoami, ls, cat, grep, sql, skills, git, now, contact, theme, clear, cmatrix, sudo]
 
 const help = makeHelp(() => registry)
 
