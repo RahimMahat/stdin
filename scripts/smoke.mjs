@@ -1726,6 +1726,7 @@ diff('grep <a stack term>', T.run(`grep ${data.projects[0].stack[0]}`, data))
 // So does `sql`: a result table carries chips, links and NULLs that no page prints.
 diff('sql <projects>', T.run('sql select slug, repo, failed from projects', data))
 diff('sql <roles>', T.run('sql select * from roles', data))
+diff('sudo hire', T.run('sudo hire rahim', data))
 // And a pipe, which rebuilds its nodes from rows rather than passing them through.
 diff('ls | grep | head', T.run(`ls | grep ${data.projects[0].slug} | head -3`, data))
 diff('whoami | grep', T.run('whoami | grep a', data))
@@ -1734,6 +1735,39 @@ check(
   'every command renders identically in both renderers',
   mismatches.length === 0,
   mismatches.join('\n    '),
+)
+
+/* ---------------------------------------------------------------- */
+/* sudo — the other hidden command                                   */
+/* ---------------------------------------------------------------- */
+
+const hired = T.run('sudo hire rahim', data0)
+check(
+  'sudo hire rahim is granted, ends in every way to reach him, and says nothing was sent',
+  hired.some((n) => n.tone === 'ok') &&
+    [`mailto:${data0.profile.email}`, data0.profile.github, data0.profile.linkedin].every((h) =>
+      hired.some((n) => n.t === 'table' && n.rows.flat().some((c) => c.href === h)),
+    ) &&
+    textOf(hired).includes('nothing was sent') &&
+    JSON.stringify(T.run('sudo HIRE Rahim Mahat', data0)) === JSON.stringify(hired),
+  textOf(hired),
+)
+const refusedSudo = ['sudo', 'sudo rm -rf /', 'sudo hire', 'sudo hire someone'].map((c) => T.run(c, data0))
+check(
+  'every other sudo is refused, and the refusal offers the one that works',
+  refusedSudo.every(
+    (out) =>
+      out.some((n) => n.tone === 'fail') &&
+      chipsOf(out).length === 1 &&
+      !T.run(chipsOf(out)[0], data0).some((n) => n.tone === 'fail'),
+  ),
+)
+check(
+  'sudo stays out of help, the sitemap and llms.txt, and has no URL',
+  !textOf(T.run('help', data0)).includes('sudo') &&
+    !sitemapXml.includes('sudo') &&
+    !llmsTxt.includes('sudo') &&
+    T.pageFor('sudo hire rahim', []) === null,
 )
 
 /* ---------------------------------------------------------------- */
