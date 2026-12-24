@@ -46,7 +46,7 @@ the PR to `main` triggers the production deploy.
 
 ```bash
 npm run dev            # astro dev on :4321
-npm test               # build + link check + 301 shell checks — the real gate
+npm test               # build + link check + 305 shell checks — the real gate
 npm run build          # astro build + check-links
 npm run check          # astro check (types)
 npm run check:content  # fails on TODO markers; deliberately NOT part of build
@@ -112,7 +112,7 @@ real; that check is manual.
 
 ## Guards
 
-Correctness lives in build-time checks rather than in review. Currently 301, in
+Correctness lives in build-time checks rather than in review. Currently 305, in
 `scripts/smoke.mjs` (plus `check-links.mjs` and `check-content.mjs`). The count
 is printed by `npm test`; update it here when it moves:
 
@@ -228,6 +228,9 @@ is printed by `npm test`; update it here when it moves:
 - a certification held is in `profile.certifications`, linked to its
   credential in `whoami`, `/resume` and `llms.txt`; `now` lists only the ones
   in progress, because it expires and "learning: …, earned" read as unfinished
+- `theme` wipes the screen through the View Transitions API, only when the
+  theme changes and only with motion allowed; the theme lands either way. The
+  browser applies the change a frame late, so nothing may read it straight back
 - the boot log is checked against the collections it claims to have counted,
   and never reaches a visitor without JavaScript
 

@@ -429,7 +429,9 @@ class Shell {
     block.append(echo, body)
     this.els.stream.append(block)
 
-    reveal(echo)
+    // The theme wipe lays a still of the old page over the live new one, so a
+    // page still scrolling under it shows every line twice, once per half.
+    reveal(echo, name === 'theme' ? 'instant' : 'smooth')
 
     this.running = stream(body, renderLive(out))
     this.running.done.then(() => {
@@ -500,8 +502,8 @@ function titleFor(href: string): string {
 }
 
 /** scrollIntoView is absent in some embedded and test environments. */
-function reveal(el: HTMLElement): void {
-  el.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
+function reveal(el: HTMLElement, behavior: ScrollBehavior = 'smooth'): void {
+  el.scrollIntoView?.({ block: 'start', behavior })
 }
 
 function readHistory(): string[] {
